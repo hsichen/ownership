@@ -92,6 +92,7 @@ Sales > Products > Products:
 | form | no `view_id`: `product.product_template_only_form_view` (priority 8), child of `product.product_template_form_view` | `addons/product/views/product_template_views.xml`, `addons/product/views/product_views.xml` |
 | search | `product.product_template_search_view` | `addons/product/views/product_views.xml` |
 
+- `take_ownership` adds the grade and battery health to these product views (`addons/take_ownership/views/product_views.xml`). Orders, their PDF, the portal and the product catalog below don't show them ([take-ownership.md](take-ownership.md)).
 - Trap: `product.product_template_action` (`addons/product/views/product_template_views.xml`) has the same short id but is a different action.
 - Views that `sale` adds on products: `product_template_form_view` (xpath on `page[@name='sales']`, `group[@name='sale']`), `product_template_view_form`, `product_template_form_view_sale`, `product_template_form_view_sale_order_button` (`addons/sale/views/product_views.xml`, `addons/sale/views/product_template_views.xml`).
 - Other menus: `sale.menu_sale_quotations` -> `sale.action_quotations_with_onboarding` (`path` `sales`); `sale.menu_sale_order` -> `sale.action_orders` (`path` `orders`), both in `addons/sale/views/sale_order_views.xml`.

@@ -8,6 +8,7 @@
 
 | Bridge module | What it adds | File |
 | --- | --- | --- |
+| `take_ownership` | Our addon: grade and battery health on the product page ([take-ownership.md](take-ownership.md)) | `addons/take_ownership/__manifest__.py` |
 | `website_sale_collect` | Click and collect (not auto-installed) | `addons/website_sale_collect/__manifest__.py` |
 | `website_sale_gelato` | Gelato bridge | `addons/website_sale_gelato/__manifest__.py` |
 | `website_sale_loyalty` | Coupons, promotions, gift cards | `addons/website_sale_loyalty/__manifest__.py` |
@@ -64,7 +65,7 @@
 3. Server: `get_combination_info_website` -> `product.template._get_combination_info` -> `_get_additional_combination_info`; it pops recordset values and, only when the variant changed, adds rendered `carousel`, `documents`, `product_tags` and `packaging_selector` HTML (`addons/website_sale/controllers/variant.py`, `addons/website_sale/models/product_template.py`).
 4. Client: `_onChangeCombination` writes prices and availability into the DOM; `_checkExclusions` greys out impossible values from `data-attribute-exclusions` (`addons/website_sale/static/src/interactions/product_page.js`, `addons/website_sale/templates/product_page_templates.xml`).
 
-To show per-variant data (such as a grade or battery health):
+The grade and battery health are the same for every variant, so `take_ownership` renders them in QWeb with no JavaScript (`addons/take_ownership/views/product_page_templates.xml`). To show data that differs between variants:
 
 - Override `_get_additional_combination_info`, add JSON-serialisable keys, and call `super` (`addons/website_sale/models/product_template.py`; example override `addons/website_sale_collect/models/product_template.py`).
 - Render the initial value in QWeb from `combination_info` or `product_variant`, both set by `_prepare_product_values` (`addons/website_sale/controllers/main.py`).
@@ -86,7 +87,7 @@ Product page:
 | Template | Anchors | File |
 | --- | --- | --- |
 | `website_sale.product` | `//section[@id='product_detail']`, `//div[@id='product_details']`, `//t[@name='variant_info']`, `//div[@id='o_wsale_product_cta_section']`, `//div[@id='product_full_description']` | `addons/website_sale/templates/product_page_templates.xml` |
-| `website_sale.product_title` | `//h1` | `addons/website_sale/templates/product_page_templates.xml` |
+| `website_sale.product_title` | `//h1`; `take_ownership` adds the grade and battery health after it | `addons/website_sale/templates/product_page_templates.xml` |
 | `website_sale.product_price` | `//div[@name='product_price']` | `addons/website_sale/templates/product_page_templates.xml` |
 | `website_sale.cta_wrapper` | `//div[@id='add_to_cart_wrap']` | `addons/website_sale/templates/product_page_templates.xml` |
 | `website_sale.variants` | `//li[@name='variant_attribute']` | `addons/website_sale/templates/product_page_templates.xml` |
@@ -95,7 +96,7 @@ Product page:
 
 - The tile is shared by the shop, wishlist and snippets, and receives `product` (template) and `product_variant` (`addons/website_sale/templates/product_tile_templates.xml`).
 - Many options are inheriting views toggled with `active`, and code checks them with `is_view_active` (for example `website_sale.filter_products_price`, inactive by default; `website_sale.filter_products_tags`, active) (`addons/website_sale/templates/shop_page_templates.xml`). `website_sale.cta_wrapper_boxed` replaces where the price renders (`addons/website_sale/templates/product_page_templates.xml`).
-- The product page already has an attribute "Specifications" section after `product_full_description` (`addons/website_sale/templates/product_page_templates.xml`, `product_attributes_body`). A grade modelled as a product attribute should get variant selectors, shop filters and this table from existing code (not tried here); battery health per physical unit is a different modelling question.
+- The product page already has an attribute "Specifications" section after `product_full_description` (`addons/website_sale/templates/product_page_templates.xml`, `product_attributes_body`). The condition grade is a field, not an attribute, so it doesn't appear in that table, in variant selectors or in the shop's filters (`addons/take_ownership/models/product_template.py`).
 
 ### Copy-on-write website views
 
@@ -127,7 +128,7 @@ Product page:
 ## Frontend framework and assets
 
 - Public pages use interactions: subclass `Interaction`, set `static selector` and `dynamicContent`, register in `registry.category('public.interactions')` (`addons/web/static/src/public/interaction.js`, `addons/website_sale/static/src/interactions/product_page.js`). They are not backend Owl views; Owl is used for dialogs and notifications (`addons/website_sale/static/src/js/`). Use this pattern, not the older `publicWidget`.
-- `web.assets_frontend`: shop interactions, SCSS, cart service, and shared configurator files from `sale` (`addons/website_sale/__manifest__.py`, `assets`). A new shop JS or SCSS file belongs in this bundle.
+- `web.assets_frontend`: shop interactions, SCSS, cart service, and shared configurator files from `sale` (`addons/website_sale/__manifest__.py`, `assets`). A new shop JS or SCSS file belongs in this bundle. `take_ownership` adds only its grade badge styles: the shop's theme is Odoo's (`addons/take_ownership/__manifest__.py`).
 - Other bundles in the same manifest: `web._assets_primary_variables`, `web.assets_backend`, `website.website_builder_assets`, `web.assets_tests`, `web.assets_unit_tests`, `web.assets_unit_tests_setup` (`addons/website_sale/__manifest__.py`).
 
 ## Tests

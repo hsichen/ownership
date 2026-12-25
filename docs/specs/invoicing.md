@@ -100,7 +100,7 @@ Each provider is its own `payment` extension; `payment_demo` is the fake one for
 | `account.portal_invoice_page` | `addons/account/views/account_portal_templates.xml` | customer invoice page |
 | `account.product_template_form_view` | `addons/account/views/product_view.xml` | accounting additions to the product form |
 
-For a product grade on invoices: add the value to the line in an override of `_prepare_invoice_line` (`addons/sale/models/sale_order_line.py`) or a related field on `account.move.line`, then xpath into `account_invoice_line_name` (`addons/account/views/report_invoice.xml`).
+Invoices and their PDFs don't show the condition grade, on purpose ([take-ownership.md](take-ownership.md)). To show a product value on invoice lines in a later change: add the value to the line in an override of `_prepare_invoice_line` (`addons/sale/models/sale_order_line.py`) or a related field on `account.move.line`, then xpath into `account_invoice_line_name` (`addons/account/views/report_invoice.xml`).
 
 ## Security
 

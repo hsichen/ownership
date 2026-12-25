@@ -92,6 +92,7 @@ Lookup order for `widget="x"`: `<js_class>.x`, `<viewType>.x`, `x`; view types a
 | Widget | Types | Options / attributes | File |
 |---|---|---|---|
 | `badge` | selection, many2one, char | `color_field` (integer), `decoration-*` | `addons/web/static/src/views/fields/badge/badge_field.js` |
+| `condition_grade_badge` | selection | none; brand colors for each grade | `addons/take_ownership/static/src/condition_grade_badge/condition_grade_badge.js` |
 | `progressbar` | integer, float | `max_value` (field name), `title` attr, `decoration-*` | `addons/web/static/src/views/fields/progress_bar/progress_bar_field.js` |
 | `percentpie` | float, integer | none | `addons/web/static/src/views/fields/percent_pie/percent_pie_field.js` |
 | `percentage` | integer, float | `digits`, `no_symbol` | `addons/web/static/src/views/fields/percentage/percentage_field.js` |
@@ -176,20 +177,29 @@ SCSS order inside `web.assets_backend` (all in `addons/web/__manifest__.py`):
 
 Bootstrap and most Odoo variables are `!default`: **the first definition wins**. A variable file appended to
 `web._assets_primary_variables` is too late, because `addons/web/static/src/scss/primary_variables.scss` has already
-set the value and derived others (`$o-action`, link colour, button map) from it. Insert before it:
+set the value and derived others (`$o-action`, link colour, button map) from it. Insert before it.
+
+Our brand does this in `addons/take_ownership/__manifest__.py`, in the two back-office bundles:
 
 ```python
 'assets': {
-    'web._assets_primary_variables': [
+    'web.assets_backend': [
         ('before', 'web/static/src/scss/primary_variables.scss',
-         '<our_addon>/static/src/scss/brand.variables.scss'),
+         'take_ownership/static/src/scss/brand.variables.scss'),
+    ],
+    'web.assets_backend_lazy': [
+        ('before', 'web/static/src/scss/primary_variables.scss',
+         'take_ownership/static/src/scss/brand.variables.scss'),
     ],
 },
 ```
 
+The same entry in `web._assets_primary_variables` would also change the shop, PDFs and the point of sale. The brand's
+values are in [take-ownership.md](take-ownership.md).
+
 Keep that file to variables only, with `!default`. It can use the functions loaded earlier (such as
 `o-add-unicode-support-font` in `addons/web/static/src/scss/utils.scss`) but no `$o-*` variable defined later, so
-write literal values. Do not also list it in `web.assets_backend`.
+write literal values. List it only with `before`, never also as a plain entry.
 
 | Variable | Controls | Defined in |
 |---|---|---|
@@ -210,8 +220,8 @@ write literal values. Do not also list it in `web.assets_backend`.
   the defaults key by key at the top level only (`addons/web/static/src/scss/primary_variables.scss`).
 - Component rules that variables cannot express go in an ordinary SCSS file in `web.assets_backend`. The navbar also
   reads CSS custom properties such as `--NavBar-entry-color` (`addons/web/static/src/webclient/navbar/navbar.scss`).
-- Primary variables are shared through `web._assets_helpers`, so the change also reaches reports and the frontend
-  bundles (`addons/web/__manifest__.py`).
+- `web._assets_primary_variables` is shared through `web._assets_helpers`, so a change there also reaches reports and
+  the frontend bundles (`addons/web/__manifest__.py`). A change in `web.assets_backend` doesn't.
 - The frontend does **not** take `$primary` or body font from these: see
   `addons/web/static/src/scss/bootstrap_overridden_frontend.scss`, and website's palette-based
   `addons/website/static/src/scss/bootstrap_overridden.scss`.
