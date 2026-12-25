@@ -106,7 +106,7 @@ To see the finished shop, check out `completed`, add the addon to your database,
 
 ```
 git checkout completed
-uv run python odoo-bin -c odoo.conf -i take_ownership --stop-after-init
+uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init
 uv run python odoo-bin -c odoo.conf
 ```
 
@@ -245,7 +245,7 @@ git merge --no-ff take-ownership
 uv run python odoo-bin -c odoo.conf -u take_ownership --stop-after-init
 ```
 
-If your build didn't install the addon in the shop's database, use `-i` in place of `-u`. Then start Odoo and look at your shop:
+If your build didn't install the addon in the shop's database, use `-i take_ownership --with-demo` in place of `-u take_ownership`. Without `--with-demo`, the sample devices are left out. Then start Odoo and look at your shop:
 
 ```
 uv run python odoo-bin -c odoo.conf
