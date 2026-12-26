@@ -215,6 +215,8 @@ write literal values. List it only with `before`, never also as a plain entry.
 | `$o-navbar-background`, `$o-navbar-entry-color`, `$o-navbar-entry-color--hover`, `$o-navbar-entry-bg--hover`, `$o-navbar-brand-color`, `$o-navbar-badge-bg` | navbar | `addons/web/static/src/webclient/navbar/navbar.variables.scss` |
 
 - The file above loads before all of these, so it can set the secondary and navbar ones too.
+- `$o-font-family-monospace` alone doesn't change the back office: Bootstrap's `$font-family-monospace` isn't mapped to it
+  (`addons/web/static/src/scss/bootstrap_overridden.scss`), so set both.
 - Text on primary buttons is hard-coded to `$o-white`. For dark text, define the whole `"primary"` entry of
   `$o-btns-bs-override` (background, border, color and their hover, active, disabled forms); the map is merged over
   the defaults key by key at the top level only (`addons/web/static/src/scss/primary_variables.scss`).

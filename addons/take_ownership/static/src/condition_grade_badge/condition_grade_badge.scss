@@ -1,0 +1,34 @@
+// Shared with the web shop, which doesn't load the brand variables: the colors
+// are literal values from the brand. The website styles badges with !important
+// rules that read --badge-bg and --badge-color, so those are set as well.
+.badge.o_take_ownership_grade_a {
+    --badge-bg: #06D6A0;
+    --badge-color: #073B4C;
+
+    background-color: #06D6A0;
+    color: #073B4C;
+}
+
+.badge.o_take_ownership_grade_b {
+    --badge-bg: #FFC145;
+    --badge-color: #073B4C;
+
+    background-color: #FFC145;
+    color: #073B4C;
+}
+
+.badge.o_take_ownership_grade_c {
+    --badge-bg: #F78C6B;
+    --badge-color: #073B4C;
+
+    background-color: #F78C6B;
+    color: #073B4C;
+}
+
+.badge.o_take_ownership_grade_parts {
+    --badge-bg: #118AB2;
+    --badge-color: #FFFFFF;
+
+    background-color: #118AB2;
+    color: #FFFFFF;
+}

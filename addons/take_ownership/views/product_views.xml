@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Also the base of the variant form -->
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.common.form.inherit.take.ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <div name="options" position="inside">
+                <!-- Same required rule as the editable field: both nodes are one field to the form -->
+                <field
+                    name="condition_grade"
+                    widget="condition_grade_badge"
+                    required="type == 'consu'"
+                    invisible="not condition_grade"
+                />
+            </div>
+            <field name="type" position="after">
+                <field
+                    name="condition_grade"
+                    required="type == 'consu'"
+                    invisible="type != 'consu'"
+                />
+                <field
+                    name="battery_health"
+                    widget="progressbar"
+                    invisible="type != 'consu' or not tracks_battery_health"
+                />
+            </field>
+        </field>
+    </record>
+
+    <!-- Also the base of the variant search -->
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.take.ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="combo" position="after">
+                <separator/>
+                <filter string="Grade A" name="grade_a" domain="[('condition_grade', '=', 'a')]"/>
+                <filter string="Grade B" name="grade_b" domain="[('condition_grade', '=', 'b')]"/>
+                <filter string="Grade C" name="grade_c" domain="[('condition_grade', '=', 'c')]"/>
+                <filter string="Parts" name="grade_parts" domain="[('condition_grade', '=', 'parts')]"/>
+            </filter>
+            <filter name="group_by_type" position="after">
+                <filter
+                    string="Condition grade"
+                    name="group_by_condition_grade"
+                    context="{'group_by': 'condition_grade'}"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <record id="product_template_tree_view" model="ir.ui.view">
+        <field name="name">product.template.product.list.inherit.take.ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="tracks_battery_health" column_invisible="True"/>
+                <field
+                    name="condition_grade"
+                    widget="condition_grade_badge"
+                    optional="show"
+                />
+                <field
+                    name="battery_health"
+                    widget="progressbar"
+                    invisible="type != 'consu' or not tracks_battery_health or not battery_health"
+                    optional="show"
+                    readonly="1"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_product_tree_view" model="ir.ui.view">
+        <field name="name">product.product.list.inherit.take.ownership</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="tracks_battery_health" column_invisible="True"/>
+                <field
+                    name="condition_grade"
+                    widget="condition_grade_badge"
+                    optional="show"
+                />
+                <field
+                    name="battery_health"
+                    widget="progressbar"
+                    invisible="type != 'consu' or not tracks_battery_health or not battery_health"
+                    optional="show"
+                    readonly="1"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_view" model="ir.ui.view">
+        <field name="name">product.template.product.kanban.inherit.take.ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/main" position="inside">
+                <field name="condition_grade" widget="condition_grade_badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_kanban_view" model="ir.ui.view">
+        <field name="name">product.product.kanban.inherit.take.ownership</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/main" position="inside">
+                <field name="condition_grade" widget="condition_grade_badge"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

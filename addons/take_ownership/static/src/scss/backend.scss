@@ -1,0 +1,30 @@
+// Set on the parent of the sheet, so that the form's own rules for dialogs,
+// which set the same variables on the sheet, still win.
+.o_form_view .o_form_sheet_bg {
+    --formView-sheet-border-width-md: 0;
+    --formView-sheet-border-radius-md: #{$border-radius-xl};
+}
+
+.o_list_view .o_data_cell.o_list_number,
+.o_list_view .o_list_footer .o_list_number,
+.o_progressbar_value {
+    font-family: $font-family-monospace;
+}
+
+// Sea Green is too light for the small figures on stat buttons
+.o-form-buttonbox .oe_stat_button {
+    .o_stat_info, > span, .o_field_statinfo {
+        .o_stat_value {
+            color: $o-action;
+        }
+    }
+
+    .o_pie_value {
+        color: $o-action;
+    }
+}
+
+// Keep the percent sign next to the number on the product form
+.o_form_view .o_field_widget[name="battery_health"] .o_progressbar_value .o_input {
+    width: 5ch;
+}

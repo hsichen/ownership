@@ -66,8 +66,8 @@ Create the test database once, after Task 1 has an installable addon:
 uv run python odoo-bin -c odoo.conf -d ownership_test -p 8070 -i website_sale,take_ownership --with-demo --stop-after-init
 ```
 
-- **PY**: `uv run python odoo-bin -c odoo.conf -d ownership_test -p 8070 -u take_ownership --test-tags /take_ownership`
-- **JS**: `uv run --with websocket-client python odoo-bin -c odoo.conf -d ownership_test -p 8070 -u take_ownership --test-tags '/take_ownership:WebSuite'`
+- **PY**: `uv run --with websocket-client python odoo-bin -c odoo.conf -d ownership_test -p 8070 -u take_ownership --test-tags /take_ownership`
+- **JS**: `uv run --with websocket-client python odoo-bin -c odoo.conf -d ownership_test -p 8070 --test-tags '/take_ownership:WebSuite'`. Don't add `-u take_ownership`: with it, only that addon's own test files load, and `WebSuite` is in `web`, so no tests run.
 
 A pass means `0 failed, 0 error(s) of N tests` with the expected N, no `skipped`, and no new `WARNING` or `ERROR` lines.
 
@@ -77,7 +77,7 @@ A pass means `0 failed, 0 error(s) of N tests` with the expected N, no `skipped`
 
 **Produces:** `product.category.tracks_battery_health` (Boolean). On `product.template`: `condition_grade` (Selection), `battery_health` (Integer) and `tracks_battery_health` (Boolean, related to `categ_id.tracks_battery_health`).
 
-- [ ] **Step 1: Write failing tests** in `tests/test_product_condition.py`, on `BaseCommon`. In `setUpClass`, create a category with battery tracking on and a goods product in it.
+- [x] **Step 1: Write failing tests** in `tests/test_product_condition.py`, on `BaseCommon`. In `setUpClass`, create a category with battery tracking on and a goods product in it.
   - `test_goods_need_a_grade_on_the_form`: saving `Form(self.env['product.template'])` with only a name raises `AssertionError`. With `condition_grade = 'b'` it saves.
   - `test_service_needs_no_grade`: a form with `type = 'service'` saves, and `condition_grade` is `False`.
   - `test_goods_can_be_created_ungraded`: `create({'name': 'Imported', 'type': 'consu'})` works, and the grade is `False`.
@@ -85,44 +85,44 @@ A pass means `0 failed, 0 error(s) of N tests` with the expected N, no `skipped`
   - `test_battery_health_range`: 0 and 100 are accepted. -1 and 101 each raise `psycopg2.errors.CheckViolation`, under `mute_logger('odoo.sql_db')`.
   - `test_variant_reads_template_values`: `product_variant_id.condition_grade` equals the template's.
   - `test_group_by_grade`: `_read_group([('id', 'in', ids)], ['condition_grade'], ['__count'])` counts one product per grade.
-- [ ] **Step 2: Implement the models.**
+- [x] **Step 2: Implement the models.**
   - `condition_grade` is a stored, editable compute on `type`. It clears for anything but `consu` and otherwise keeps its value. No default, and no `required` on the field, so imports still work.
   - `_battery_health_range = models.Constraint('CHECK (battery_health BETWEEN 0 AND 100)', ...)`, with the message "Battery health must be between 0 and 100."
-- [ ] **Step 3: Add the form and search views.**
+- [x] **Step 3: Add the form and search views.**
   - `product.product_category_form_view`: the checkbox in `group[@name='first']`, labelled "Tracks battery health".
   - `product.product_template_form_view`, which covers the template and variant forms. After `type`: the grade with `required="type == 'consu'"` and `invisible="type != 'consu'"`, then `battery_health` with `widget="progressbar"`, shown when `type == 'consu' and tracks_battery_health`.
   - `product.product_template_search_view`, which also reaches the variant search. Filters `grade_a`, `grade_b`, `grade_c` and `grade_parts` in one block, and a group-by named `group_by_condition_grade`.
-- [ ] **Step 4: Create the test database and run PY.** Expected: 7 tests pass.
+- [x] **Step 4: Create the test database and run PY.** Expected: 7 tests pass.
 
 ### Task 2: Badge and bar in forms, lists and kanban cards
 
 **Produces:** field widget `condition_grade_badge`, and CSS classes `o_take_ownership_grade` and `o_take_ownership_grade_<value>`.
 
-- [ ] **Step 1: Write failing Hoot tests** in `static/tests/condition_grade_badge.test.js`, using `mountView` and a mocked model:
+- [x] **Step 1: Write failing Hoot tests** in `static/tests/condition_grade_badge.test.js`, using `mountView` and a mocked model:
   - A list with grades `a`, `b`, `c`, `parts` and `false` shows four badges, each with its own class and label. The fifth row has none.
   - A kanban card shows the badge.
-- [ ] **Step 2: Implement `ConditionGradeBadge extends BadgeField`**, overriding `badgeClass` to return the two classes. Register it by spreading `badgeField`, with `supportedTypes: ["selection"]`. Put the literal brand colors in the SCSS file.
-- [ ] **Step 3: Add the views.**
+- [x] **Step 2: Implement `ConditionGradeBadge extends BadgeField`**, overriding `badgeClass` to return the two classes. Register it by spreading `badgeField`, with `supportedTypes: ["selection"]`. Put the literal brand colors in the SCSS file.
+- [x] **Step 3: Add the views.**
   - Form: the badge in `div[@name='options']`, hidden when there's no grade. The editable field from Task 1 stays.
   - `product.product_template_tree_view` and `product.product_product_tree_view`: grade badge and `battery_health` progress bar after `name`, both `optional="show"`. The bar is read-only and hidden when it's 0 or its category doesn't track batteries. Add `tracks_battery_health` with `column_invisible="True"`.
   - `product.product_template_kanban_view` and `product.product_kanban_view`: the badge at the end of `//t[@t-name='card']/main`. Don't anchor on `div[@name='on_hand_qty_kanban']`, which `stock` replaces.
-- [ ] **Step 4: Run JS, then PY.** Expected: both pass, with no skipped browser tests.
+- [x] **Step 4: Run JS, then PY.** Expected: both pass, with no skipped browser tests.
 
 ### Task 3: Grade and battery health on the shop's product page
 
-- [ ] **Step 1: Write failing tests** in `tests/test_product_page.py`, on `HttpCase` with no login and published products:
+- [x] **Step 1: Write failing tests** in `tests/test_product_page.py`, on `HttpCase` with no login and published products:
   - A graded phone at 87% returns 200 and contains `o_take_ownership_grade_b`, `B (light wear)`, `Battery health` and `87%`.
   - A graded accessory shows the grade and no `Battery health`.
   - An ungraded product returns 200 with neither.
-- [ ] **Step 2: Implement.** Inherit `website_sale.product_title` and add one block straight after its `h1`. That template renders whether or not the product can be bought. Battery health is text, not a bar.
-- [ ] **Step 3: Add** the badge SCSS to `web.assets_frontend`. Nothing else goes in that bundle.
-- [ ] **Step 4: Run PY.** Expected: 10 tests pass.
+- [x] **Step 2: Implement.** Inherit `website_sale.product_title` and add one block straight after its `h1`. That template renders whether or not the product can be bought. Battery health is text, not a bar.
+- [x] **Step 3: Add** the badge SCSS to `web.assets_frontend`. Nothing else goes in that bundle.
+- [x] **Step 4: Run PY.** Expected: 10 tests pass.
 
 ### Task 4: Back-office brand
 
-- [ ] **Step 1: Write a failing test** in `tests/test_brand_assets.py` using `ir.asset._get_asset_paths`. `brand.variables.scss` comes before `web/static/src/scss/primary_variables.scss` in `web.assets_backend` and `web.assets_backend_lazy`, and is absent from `web.assets_frontend` and `web.report_assets_common`.
-- [ ] **Step 2: Add the fonts.** Download the upright variable TTFs and `OFL.txt` for `instrumentsans` and `jetbrainsmono` from the `google/fonts` repository. Convert them with `uvx --from 'fonttools[woff]' fonttools ttLib.woff2 compress`. Instrument Serif is left out: the back office has no tagline or quote.
-- [ ] **Step 3: Write `brand.variables.scss`**, all `!default` and with literal values:
+- [x] **Step 1: Write a failing test** in `tests/test_brand_assets.py` using `ir.asset._get_asset_paths`. `brand.variables.scss` comes before `web/static/src/scss/primary_variables.scss` in `web.assets_backend` and `web.assets_backend_lazy`, and is absent from `web.assets_frontend` and `web.report_assets_common`.
+- [x] **Step 2: Add the fonts.** Download the upright variable TTFs and `OFL.txt` for `instrumentsans` and `jetbrainsmono` from the `google/fonts` repository. Convert them with `uvx --from 'fonttools[woff]' fonttools ttLib.woff2 compress`. Instrument Serif is left out: the back office has no tagline or quote.
+- [x] **Step 3: Write `brand.variables.scss`**, all `!default` and with literal values:
   - `$o-brand-primary` and `$o-success` `#06D6A0`, `$o-warning` `#FFC145`, `$o-info` `#118AB2`, `$o-danger` `#EF476F`
   - `$o-brand-odoo` and `$o-navbar-background` `#073B4C`, navbar entries `#CDD8DB`, white on hover
   - Main text and headings `#073B4C`, `$o-main-link-color` and `$o-action` `#047857`
@@ -130,18 +130,18 @@ A pass means `0 failed, 0 error(s) of N tests` with the expected N, no `skipped`
   - The full `"primary"` entry of `$o-btns-bs-override`, with Midnight text in every state
   - Darkened `$o-theme-text-colors` for success and warning, at least 4.5:1 on white
   - Instrument Sans for body and headings, JetBrains Mono for monospace
-- [ ] **Step 4: Write `backend.scss`** for what variables can't do: rounded form sheets with no outline, and JetBrains Mono for number cells in lists and the battery figure.
-- [ ] **Step 5: Run PY** (11 tests pass), then look in the browser on port 8070: apps menu, product kanban, list and form, a quotation, settings, and a graph view. Check primary buttons, links, badges, selected rows and focus. Compare `/shop` and a quotation PDF with a database that doesn't have the addon. They should match.
+- [x] **Step 4: Write `backend.scss`** for what variables can't do: rounded form sheets with no outline, and JetBrains Mono for number cells in lists and the battery figure.
+- [x] **Step 5: Run PY** (11 tests pass), then look in the browser on port 8070: apps menu, product kanban, list and form, a quotation, settings, and a graph view. Check primary buttons, links, badges, selected rows and focus. Compare `/shop` and a quotation PDF with a database that doesn't have the addon. They should match. (Done by comparing the built stylesheets, because wkhtmltopdf isn't installed here: the PDF ones are identical, and the shop's differs only by the badge rules.)
 
 ### Task 5: Sample devices
 
-- [ ] **Step 1: Write a failing test** in `tests/test_sample_data.py`. It skips only when the module's `demo` flag is off.
+- [x] **Step 1: Write a failing test** in `tests/test_sample_data.py`. It skips only when the module's `demo` flag is off.
   - All ten devices are active and published, with a photo, a grade, a price, and an internal and a shop category.
   - The eight laptops, phones and tablets have battery health above 0. The two accessories have 0.
   - No active product comes from the demo data of `product`, `sale`, `delivery` or `website_sale`.
   - Standard delivery and Donation are active.
-- [ ] **Step 2: Copy** the photos and `CREDITS.md` from `docs/photos/` to `static/img/devices/`.
-- [ ] **Step 3: Write `demo/product_demo.xml`.** Internal and shop categories named Laptops, Phones, Tablets and Accessories, with battery tracking on for the first three. Prices are in US dollars, the company's currency.
+- [x] **Step 2: Copy** the photos and `CREDITS.md` from `docs/photos/` to `static/img/devices/`.
+- [x] **Step 3: Write `demo/product_demo.xml`.** Internal and shop categories named Laptops, Phones, Tablets and Accessories, with battery tracking on for the first three. Prices are in US dollars, the company's currency.
 
 | Device | Category | Grade | Battery | Price |
 |---|---|---|---|---|
@@ -156,20 +156,20 @@ A pass means `0 failed, 0 error(s) of N tests` with the expected N, no `skipped`
 | Baseus 20 W USB-C charger | Accessories | A | none | $12 |
 | AirPods Pro (2nd generation) | Accessories | B | none | $129 |
 
-- [ ] **Step 4: Archive Odoo's demo products** in the same file.
+- [x] **Step 4: Archive Odoo's demo products** in the same file.
   - Archive the delivery methods `delivery.delivery_carrier` (The Poste) and `delivery.delivery_local_delivery` first.
   - Then write `active` false on each demo product template by its XML id. That's the 38 active products in the shop's database other than Standard delivery and Donation. Set the field rather than calling `action_archive()`, which refuses products that are in a combo.
   - Add `forcecreate="0"`, so a demo product someone already deleted doesn't stop the sample data from loading.
-- [ ] **Step 5: Recreate the test database** with `--with-demo`, because `-u` doesn't add demo data to an addon installed without it. Run PY. Expected: all pass, and no `demo data failed to install` in the log.
+- [x] **Step 5: Recreate the test database** with `--with-demo`, because `-u` doesn't add demo data to an addon installed without it. Run PY. Expected: all pass, and no `demo data failed to install` in the log.
 
 ### Task 6: Regression check and install on the shop's database
 
-- [ ] **Step 1: Compare Odoo's own tests.** In a database without demo data (`ownership_base`), run `--test-tags post_install/product,post_install/website_sale` with `--with websocket-client`, first without the addon and then with it. Any new failure needs an explanation. Some of Odoo's tests save an ungraded product through the form (for example in `addons/product/tests/test_variants.py`) and may fail because of the agreed rule. List those for the user. Don't edit the tests or loosen the rule.
-- [ ] **Step 2: Finish the docs.** The spec is already written as if this were merged. Correct anything the build changed, then run `python3 docs/scripts/list_modules.py` to add the addon to `docs/specs/modules.md`, and `python3 docs/scripts/check_paths.py`, which must report no missing paths.
-- [ ] **Step 3: Back up the shop's database** with `pg_dump -Fc` to a file outside the repo. If the user has a server running, ask before going on.
-- [ ] **Step 4: Install:** `uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init`
-- [ ] **Step 5: Check the success criteria in the browser**, with screenshots: product form, list and kanban, filter and group by grade, `/shop`, one phone's page and one accessory's page while signed out, and checkout up to the delivery step.
-- [ ] **Step 6: Drop** `ownership_test` and `ownership_base`. Report what ran, with test counts, and anything that failed.
+- [x] **Step 1: Compare Odoo's own tests.** In a database without demo data (`ownership_base`), run `--test-tags post_install/product,post_install/website_sale` with `--with websocket-client`, first without the addon and then with it. Any new failure needs an explanation. Some of Odoo's tests save an ungraded product through the form (for example in `addons/product/tests/test_variants.py`) and may fail because of the agreed rule. List those for the user. Don't edit the tests or loosen the rule.
+- [x] **Step 2: Finish the docs.** The spec is already written as if this were merged. Correct anything the build changed, then run `python3 docs/scripts/list_modules.py` to add the addon to `docs/specs/modules.md`, and `python3 docs/scripts/check_paths.py`, which must report no missing paths.
+- [x] **Step 3: Back up the shop's database** with `pg_dump -Fc` to a file outside the repo. If the user has a server running, ask before going on.
+- [x] **Step 4: Install:** `uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init`
+- [x] **Step 5: Check the success criteria in the browser**, with screenshots: product form, list and kanban, filter and group by grade, `/shop`, one phone's page and one accessory's page while signed out, and checkout up to the delivery step.
+- [x] **Step 6: Drop** `ownership_test` and `ownership_base`. Report what ran, with test counts, and anything that failed.
 
 ## Known limits
 

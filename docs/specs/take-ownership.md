@@ -34,8 +34,8 @@ Variants read and write the template's values, because `product.product` delegat
 - **One product, one grade.** The same model in two grades is two products, each with its own page, price, photo, grade and battery health. There is no grade per variant or per serial number.
 - **The product form requires a grade on goods** (`type` is `consu`). Services and combos have none, and a product changed to either loses its grade (`addons/take_ownership/models/product_template.py`).
 - **Only the form requires it.** Imports, other modules and the small create dialog (`product.product_product_view_form_normalized` in `addons/product/views/product_views.xml`) can create goods without a grade. They show no badge.
-- **Battery health belongs to categories that track it.** Laptops, Phones and Tablets do in the sample data, and Accessories doesn't. For a new category, turn on "Tracks battery health" on the category form.
-- **Battery health is 0 to 100**, enforced by the database. 0 means no reading: the list and the shop show nothing, and the form shows an empty bar to fill in.
+- **Battery health belongs to goods in categories that track it.** Laptops, Phones and Tablets do in the sample data, and Accessories doesn't. For a new category, turn on "Tracks battery health" on the category form.
+- **Battery health is 0 to 100**, enforced by the database. 0 means no reading: the list and the shop show nothing, and the form shows an empty bar to fill in. Grouped lists don't add it up (`aggregator=None` in `addons/take_ownership/models/product_template.py`).
 
 ## Where they show
 
@@ -51,7 +51,7 @@ Variants read and write the template's values, because `product.product` delegat
 - Back-office views are in `addons/take_ownership/views/product_views.xml` and `addons/take_ownership/views/product_category_views.xml`. The shop page is in `addons/take_ownership/views/product_page_templates.xml`.
 - The shop's grid, cart and wishlist, and the "Catalog" picker on orders, don't show grades.
 - The badge is the field widget `condition_grade_badge`, which extends Odoo's `badge` (`addons/take_ownership/static/src/condition_grade_badge/condition_grade_badge.js`). Its classes are `o_take_ownership_grade` and `o_take_ownership_grade_<value>`.
-- The shop page uses the same classes. `addons/take_ownership/static/src/condition_grade_badge/condition_grade_badge.scss` is the only file this addon adds to `web.assets_frontend`.
+- The shop page uses the same classes. `addons/take_ownership/static/src/condition_grade_badge/condition_grade_badge.scss` is the only file this addon adds to `web.assets_frontend`. It sets `--badge-bg` and `--badge-color` as well as the plain colors, because the website styles badges with `!important` rules that read those variables.
 
 ## Back-office brand
 
@@ -64,7 +64,7 @@ The source for colors, fonts and tone is `.claude/skills/brand/SKILL.md`.
 | Links and small green text | `#047857`, a darker Sea Green |
 | Success, warning, information, danger | Sea Green, Marigold, Cerulean, Raspberry `#EF476F` |
 | Text and headings | Midnight |
-| Page background, panels | `#F0F4F5`, white. Form sheets are rounded with no outline |
+| Page background (also Odoo's `$o-gray-100`), panels | `#F0F4F5`, white. Form sheets are rounded with no outline |
 | Body and headings font | Instrument Sans |
 | Numbers in lists, battery figure, code | JetBrains Mono |
 
@@ -96,12 +96,18 @@ Ten devices, in internal and shop categories named Laptops, Phones, Tablets and 
 
 ## Tests
 
-- Python, in `addons/take_ownership/tests/`: fields and form rules, the shop page as a visitor who isn't signed in, bundle order, and the sample data. The sample data test skips itself when the addon was installed without demo data.
+- Python, in `addons/take_ownership/tests/`: fields and form rules, the shop page as a visitor who isn't signed in, the badge color there (a browser test, skipped without `websocket-client`), bundle order, and the sample data. The sample data test skips itself when the addon was installed without demo data.
 - Hoot, in `addons/take_ownership/static/tests/`: the badge in lists and kanban cards.
-- An Odoo test that saves goods through the product form without a grade fails while this addon is installed. That is the form rule working, so run the test without the addon before treating it as a bug.
+- An Odoo test that saves goods through the product form without a grade fails while this addon is installed. That is the form rule working, so run the test without the addon before treating it as a bug. In `product` there are four:
+  `test_pricelist_item_creation_from_product_variant_form` (`addons/product/tests/test_pricelist.py`), and
+  `test_open_product_form_with_default_uom_id_is_false`, the same name ending in `_and_ir_default`, and
+  `test_uom_update_variant` (`addons/product/tests/test_variants.py`).
 
 ## Traps
 
+- The grade is on the product form twice, as a badge and as a field. Keep the same `required` on both: the web client
+  requires a field if either node does (`addons/web/static/src/model/relational_model/utils.js`), but the Python `Form`
+  only if both do (`odoo/tests/form.py`).
 - A field added to `product.template` needs its view in both the template and the variant list and kanban. The form and the search reach both by themselves ([products.md](products.md)).
 - To show a grade on order lines, invoices or PDFs, start a new change. It was left out on purpose.
 - Selling many identical devices under one product needs a grade per serial number, which would live on `stock.lot` ([inventory.md](inventory.md)).

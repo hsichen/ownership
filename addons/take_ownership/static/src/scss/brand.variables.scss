@@ -1,0 +1,96 @@
+///
+/// Take Ownership's brand for the back office. Loaded before Odoo's
+/// primary_variables.scss in the back-office bundles only, so the first
+/// definition wins and no variable that Odoo defines later can be used here.
+///
+
+// Theme colors
+$o-brand-odoo: #073B4C !default;
+$o-brand-primary: #06D6A0 !default;
+$o-success: #06D6A0 !default;
+$o-info: #118AB2 !default;
+$o-warning: #FFC145 !default;
+$o-danger: #EF476F !default;
+
+// Sea Green is too light for links and small text: this is 5.5:1 on white
+$o-action: #047857 !default;
+$o-main-link-color: #047857 !default;
+
+$o-main-text-color: #073B4C !default;
+$o-main-headings-color: #073B4C !default;
+
+// Text classes such as .text-success: all at least 4.5:1 on white
+$o-theme-text-colors: (
+    "primary": #047857,
+    "success": #047857,
+    "info": #0E7490,
+    "warning": #8A5A00,
+    "danger": #C9264E,
+) !default;
+
+// Text that Bootstrap puts on light theme colors
+$color-contrast-dark: #073B4C !default;
+$nav-pills-link-active-color: #073B4C !default;
+$form-check-input-checked-color: #073B4C !default;
+$form-check-input-indeterminate-color: #073B4C !default;
+
+// Surfaces. Kanban views, the settings menu and other secondary surfaces use
+// Odoo's lightest gray, so it matches the page background.
+$o-gray-100: #F0F4F5 !default;
+$o-webclient-background-color: #F0F4F5 !default;
+$o-view-background-color: #FFFFFF !default;
+
+// Fonts
+$o-font-family-sans-serif: o-add-unicode-support-font(("Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji")) !default;
+$o-headings-font-family: $o-font-family-sans-serif !default;
+$o-font-family-monospace: ("JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace) !default;
+// Odoo doesn't pass its variable on to Bootstrap in the back office
+$font-family-monospace: $o-font-family-monospace !default;
+
+// Buttons
+$o-btns-bs-override: (
+    "primary": (
+        background: #06D6A0,
+        border: #06D6A0,
+        color: #073B4C,
+
+        hover-background: #05C493,
+        hover-border: #05C493,
+        hover-color: #073B4C,
+
+        active-background: #05B889,
+        active-border: #05B889,
+        active-color: #073B4C,
+
+        disabled-background: #06D6A0,
+        disabled-border: #06D6A0,
+        disabled-color: #073B4C,
+    ),
+) !default;
+$o-btns-bs-outline-override: (
+    "primary": (
+        background: transparent,
+        border: #047857,
+        color: #047857,
+
+        hover-background: #06D6A0,
+        hover-border: #06D6A0,
+        hover-color: #073B4C,
+
+        active-background: #05B889,
+        active-border: #05B889,
+        active-color: #073B4C,
+
+        disabled-background: transparent,
+        disabled-border: #047857,
+        disabled-color: #047857,
+    ),
+) !default;
+
+// Navbar
+$o-navbar-background: #073B4C !default;
+$o-navbar-entry-color: #CDD8DB !default;
+$o-navbar-entry-color--hover: #FFFFFF !default;
+$o-navbar-entry-bg--hover: rgba(#FFFFFF, .1) !default;
+$o-navbar-badge-color: #073B4C !default;
+$o-navbar-badge-text-shadow: none !default;
