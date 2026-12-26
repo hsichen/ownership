@@ -8,6 +8,7 @@ file you need:
 
 | Area | File |
 |---|---|
+| Our addon: condition grades, battery health, the back-office brand, sample devices | [docs/specs/take-ownership.md](docs/specs/take-ownership.md) |
 | Every module in `addons/`, one line each (long: search it, don't read it) | [docs/specs/modules.md](docs/specs/modules.md) |
 | Products, variants, categories, pricelists | [docs/specs/products.md](docs/specs/products.md) |
 | Quotations and sales orders | [docs/specs/sales.md](docs/specs/sales.md) |

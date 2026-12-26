@@ -1,4 +1,7 @@
-# How Odoo 20.0 is built
+# How this repo is built
+
+Odoo 20.0 Community, plus one addon of our own, `addons/take_ownership/`, for the Take Ownership shop
+([specs/take-ownership.md](specs/take-ownership.md)).
 
 The map for agents changing this repo. Version and floors (Python 3.12, PostgreSQL 16) are in `odoo/release.py`. Area detail lives in
 [docs/specs/](#index). This is not older Odoo: check source before relying on memory.
@@ -14,7 +17,8 @@ The map for agents changing this repo. Version and floors (Python 3.12, PostgreS
 | `odoo/tools/` | Config, XML/CSV data import (`odoo/tools/convert.py`), SQL wrapper, view inheritance |
 | `odoo/tests/` | Test framework (`odoo/tests/common.py`) |
 | `odoo/addons/` | `base` (`odoo/addons/base/`) and the `test_*` modules |
-| `addons/` | All other modules; `web` is at `addons/web/`. Our code goes in `addons/<our_addon>/...` |
+| `addons/` | All other modules; `web` is at `addons/web/` |
+| `addons/take_ownership/` | Our addon: grades, battery health, the back-office brand, sample devices. Other new code goes in `addons/<our_addon>/...` |
 
 Import from `odoo.api`, `odoo.fields`, `odoo.models`, not from `odoo.orm` (`odoo/orm/__init__.py`). There is no osv package: domain handling is
 `odoo/orm/domains.py`.
@@ -62,6 +66,9 @@ Defaults are in `_DEFAULT_MANIFEST` and validation in `_load_manifest`, both in 
 ### Demo data
 
 - Demo is off unless `--with-demo` (`odoo/tools/config.py`), and loads with `noupdate` (`odoo/modules/loading.py`, `load_data`).
+- The flag is needed for each install, even on a database that already has demo data. `-u` reloads demo only for a module that was
+  installed with it (`odoo/modules/loading.py`, `load_module_graph`). Our sample devices are demo data
+  (`addons/take_ownership/demo/product_demo.xml`).
 - A module gets demo only if all its dependencies have it; a demo failure is logged and the module installs without it
   (`odoo/modules/module_graph.py`, `demo_installable`; `odoo/modules/loading.py`, `load_demo`).
 
@@ -179,7 +186,8 @@ Bundles are declared under the manifest's `assets` key; the core ones are in `ad
   (`odoo/addons/base/models/ir_asset.py`, `_fill_asset_paths`).
 - SCSS is compiled server side into bundle attachments, with `rtlcss` for right-to-left (`odoo/addons/base/models/assetsbundle.py`).
 - Override a variable defined with `!default` by placing your file earlier with `prepend` or `before`; details in
-  [specs/web-client.md](specs/web-client.md) (`addons/web/__manifest__.py`).
+  [specs/web-client.md](specs/web-client.md) (`addons/web/__manifest__.py`). Our brand does this in the back-office bundles only
+  (`addons/take_ownership/__manifest__.py`).
 - `*.dark.scss` files are removed from light bundles (`addons/web/__manifest__.py`).
 
 ## Security
@@ -265,6 +273,7 @@ id,name,model_id,group_id/id,operation,domain
 
 ## Index
 
+- [specs/take-ownership.md](specs/take-ownership.md): our addon, with grades, battery health, the brand and sample devices.
 - [specs/modules.md](specs/modules.md): every module and what it does.
 - [specs/products.md](specs/products.md): products, variants, attributes.
 - [specs/sales.md](specs/sales.md): quotations and sales orders.

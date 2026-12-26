@@ -7,6 +7,8 @@ Map for agents adding or changing anything on products. Up: [../spec.md](../spec
 - `addons/product/` (depends `base`, `mail`, `uom`): templates, variants, attributes, categories, tags, pricelists, combos, vendor prices, documents, labels, product catalog (`addons/product/__manifest__.py`).
 - `addons/uom/` (depends `base`): units of measure, `uom.uom` (`addons/uom/models/uom_uom.py`).
 
+- `addons/take_ownership/`: our addon. Adds `condition_grade` and `battery_health` to products, and archives the demo products below ([take-ownership.md](take-ownership.md)).
+
 Other `product_*` and `*_product*` modules, one line each:
 
 | Module | What it does | Manifest |
@@ -59,6 +61,7 @@ Fields that `product.product` declares itself are its own (`addons/product/model
 | `additional_product_tag_ids`, `all_product_tag_ids` | Variant-only tags; "all" is the union with `product_tag_ids` |
 
 - To make a new field behave like `default_code` (stored on the variant, shown on a single-variant template), use `_compute_template_field_from_variant_field` and `_set_product_variant_field`, and add the name to `_get_related_fields_variant_template` so `create()` passes it to the first variant (`addons/product/models/product_template.py`).
+- `condition_grade` and `battery_health` are plain template fields: the same model in two grades is two products (`addons/take_ownership/models/product_template.py`).
 - A value that differs between physical units of one variant does not belong on either model; per-unit records are lots/serials, `stock.lot` (`addons/stock/models/stock_lot.py`).
 
 ## Attributes and variant creation
@@ -74,6 +77,7 @@ Fields that `product.product` declares itself are its own (`addons/product/model
 
 - `product.category` (`categ_id`, one per template) is the internal one: properties, pricelist rules, accounting and stock settings (`addons/product/models/product_category.py`, `addons/account/views/product_view.xml`, `addons/stock/views/product_views.xml`).
 - `product.public.category` (`public_categ_ids`, many2many on the template) is the shop navigation tree and exists only with `website_sale` (`addons/website_sale/models/product_public_category.py`, `addons/website_sale/models/product_template.py`).
+- `tracks_battery_health` on the internal category decides whether its products show battery health (`addons/take_ownership/models/product_category.py`).
 
 ## Pricelists and prices
 
@@ -108,6 +112,7 @@ Anchors in `product.product_template_form_view` (`addons/product/views/product_v
 
 Other modules' changes to these forms:
 
+- `take_ownership` adds the grade, required on goods, and battery health to the base form (`addons/take_ownership/views/product_views.xml`).
 - The `sales` and `purchase` pages start with `invisible="1 or ..."`; `sale` removes the `1` for Sales, and `purchase` edits the Purchase page (`addons/sale/views/product_views.xml`, `addons/purchase/views/product_views.xml`).
 - With `stock` installed, `div[@name='tracking_and_qty_no_stock']` (and `product_template_qty_field` inside it) is replaced by `qty_available_with_stock`; do not anchor on the old ones (`product_template_form_view_stock` in `addons/stock/views/product_views.xml`).
 - `website_sale` adds `page[@name='website_sale']` to the base form, then replaces that whole page on the variant form. Fields injected into it from a template extension vanish from the variant form (`addons/website_sale/views/product_views.xml`).
@@ -125,6 +130,8 @@ Other modules' changes to these forms:
 | `product.product_product_tree_view` | `addons/product/views/product_views.xml` | Variant list, separate from the template list. Anchors: `default_code`, `name`, `product_template_variant_value_ids`, `lst_price`, `barcode`, `weight` |
 | `stock.product_product_stock_tree` | `addons/stock/views/product_views.xml` | Standalone variant stock list |
 | `product.product_view_list_qty`, `product.product_template_view_tree_tag` | `addons/product/views/product_views.xml` | Standalone: quantity popup, list inside the tag form |
+
+`take_ownership` adds the grade and battery health to the template and variant lists, and the grade to both kanbans and the search (`addons/take_ownership/views/product_views.xml`).
 
 `sale`, `purchase`, `stock`, `stock_account`, `website_sale` extend the base template list; `sale`, `purchase`, `stock`, `website_sale` extend the variant list (`addons/sale/views/product_views.xml`, `addons/purchase/views/product_views.xml`, `addons/stock/views/product_views.xml`, `addons/stock_account/views/product_views.xml`, `addons/website_sale/views/product_views.xml`). `sale.product_template_sale_tree_view` declares `model` `product.product` while inheriting the template list; do not copy that (`addons/sale/views/product_views.xml`).
 
@@ -180,7 +187,7 @@ Other modules' changes to these forms:
 
 ### Checklist for a new template field
 
-Edit from your own addon (`addons/<our_addon>/...`) by inheriting, never in place:
+Edit from our addon by inheriting, never in place. `condition_grade` is a worked example, though it leaves out the catalog picker and the shop grid (`addons/take_ownership/views/product_views.xml`):
 
 1. Form: `product.product_template_form_view` covers template and variant (`addons/product/views/product_views.xml`).
 2. Lists: `product.product_template_tree_view` and `product.product_product_tree_view` (`addons/product/views/product_template_views.xml`, `addons/product/views/product_views.xml`).
@@ -196,6 +203,7 @@ Edit from your own addon (`addons/<our_addon>/...`) by inheriting, never in plac
 
 ## Demo data
 
+- With `take_ownership` installed with demo data, all the products below are archived and ten sample devices take their place (`addons/take_ownership/demo/product_demo.xml`). Tests and code that look them up by XML id still find them, inactive.
 - Loaded from the manifest `demo` key: `addons/product/data/product_demo.xml`, `addons/product/data/product_attribute_demo.xml`, `addons/product/data/product_category_demo.xml`, `addons/product/data/product_supplierinfo_demo.xml`, `addons/product/data/product_document_demo.xml`.
 - The demo file turns on `product.group_product_variant` for internal users (`addons/product/data/product_demo.xml`). Shop categories such as `website_sale.public_category_desks` are in `addons/website_sale/data/demo.xml`.
 

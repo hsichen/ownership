@@ -1,0 +1,16 @@
+// Variable fonts: one file covers every weight.
+@font-face {
+    font-family: "Instrument Sans";
+    src: url('/take_ownership/static/fonts/instrument_sans/instrument_sans.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url('/take_ownership/static/fonts/jetbrains_mono/jetbrains_mono.woff2') format('woff2');
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}

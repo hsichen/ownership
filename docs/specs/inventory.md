@@ -65,7 +65,7 @@ The web shop's stock behaviour is in a different module, `addons/website_sale_st
 
 - Extension hooks: `_prepare_procurement_values`, `_create_procurements`, `_get_qty_procurement` (`addons/sale_stock/models/sale_order_line.py`); `stock.rule._get_custom_move_fields` (`addons/sale_stock/models/stock.py`).
 
-## Serial numbers (one refurbished device = one serial)
+## Serial numbers
 
 - Template `store_by` (`untracked`, `quantity`, `lot`, `serial`) is the UI field; it writes `is_storable` and `tracking` (`addons/stock/models/product.py`).
 - `is_storable` is declared in `addons/product/models/product_template.py`; `tracking` is `lot`, `serial` or False (`addons/stock/models/product.py`).
@@ -73,7 +73,8 @@ The web shop's stock behaviour is in a different module, `addons/website_sale_st
 - On receipt, `lot_name` text becomes a `stock.lot` (`_create_and_assign_production_lot`) if the operation type allows creation (`addons/stock/models/stock_move_line.py`).
 - `generate_lot_names` and `_get_next_serial` build series; the product's sequence is `lot_sequence_id` (`addons/stock/models/stock_lot.py`, `addons/stock/models/product.py`).
 - Serial-to-customer links: `partner_ids` set on delivery (`addons/stock/models/stock_move_line.py`); `sale_order_ids` and `action_view_so` (`addons/sale_stock/models/stock.py`).
-- Per-device data (grade, battery health) has a natural home on `stock.lot`, via a field in `addons/<our_addon>/...` or per-product Properties `lot_properties_definition` (`addons/stock/models/product.py`, `addons/stock/models/stock_lot.py`). Product-level data belongs on the product instead.
+- Grade and battery health are on the product, not the serial number: one product has one grade (`addons/take_ownership/models/product_template.py`). `stock` isn't a dependency of our addon.
+- Other per-device data has a natural home on `stock.lot`, via a field in `addons/<our_addon>/...` or per-product Properties `lot_properties_definition` (`addons/stock/models/product.py`, `addons/stock/models/stock_lot.py`). Product-level data belongs on the product instead.
 
 ## Product quantities
 

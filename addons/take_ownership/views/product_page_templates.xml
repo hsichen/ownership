@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="product_title" inherit_id="website_sale.product_title">
+        <xpath expr="//h1[@t-field='product.name']" position="after">
+            <!-- The reading comes before the category, which takes a query -->
+            <t
+                t-set="show_battery_health"
+                t-value="product.type == 'consu' and product.battery_health and product.tracks_battery_health"
+            />
+            <div
+                t-if="product.condition_grade or show_battery_health"
+                class="d-flex flex-wrap align-items-center gap-2 mb-3"
+            >
+                <span
+                    t-if="product.condition_grade"
+                    t-attf-class="badge rounded-pill o_take_ownership_grade o_take_ownership_grade_{{product.condition_grade}}"
+                    t-field="product.condition_grade"
+                />
+                <span t-if="show_battery_health">Battery health <t t-out="product.battery_health"/>%</span>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

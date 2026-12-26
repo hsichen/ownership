@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Categories -->
+    <record id="product_category_laptops" model="product.category">
+        <field name="name">Laptops</field>
+        <field name="tracks_battery_health" eval="True"/>
+    </record>
+    <record id="product_category_phones" model="product.category">
+        <field name="name">Phones</field>
+        <field name="tracks_battery_health" eval="True"/>
+    </record>
+    <record id="product_category_tablets" model="product.category">
+        <field name="name">Tablets</field>
+        <field name="tracks_battery_health" eval="True"/>
+    </record>
+    <record id="product_category_accessories" model="product.category">
+        <field name="name">Accessories</field>
+    </record>
+
+    <record id="product_public_category_laptops" model="product.public.category">
+        <field name="name">Laptops</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="product_public_category_phones" model="product.public.category">
+        <field name="name">Phones</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="product_public_category_tablets" model="product.public.category">
+        <field name="name">Tablets</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="product_public_category_accessories" model="product.public.category">
+        <field name="name">Accessories</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <!-- Devices. Photo credits: static/img/devices/CREDITS.md -->
+    <record id="product_template_macbook_air_m1" model="product.template">
+        <field name="name">MacBook Air (M1)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">94</field>
+        <field name="list_price">649</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/macbook-air-m1.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_thinkpad_t14" model="product.template">
+        <field name="name">Lenovo ThinkPad T14</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">86</field>
+        <field name="list_price">429</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/thinkpad-t14.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_dell_xps_13" model="product.template">
+        <field name="name">Dell XPS 13 (9350)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">parts</field>
+        <field name="battery_health">41</field>
+        <field name="list_price">149</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/dell-xps-13.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_iphone_13_pro" model="product.template">
+        <field name="name">iPhone 13 Pro</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">91</field>
+        <field name="list_price">499</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/iphone-13-pro.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_pixel_6" model="product.template">
+        <field name="name">Google Pixel 6</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">c</field>
+        <field name="battery_health">78</field>
+        <field name="list_price">179</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/pixel-6.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_fairphone_4" model="product.template">
+        <field name="name">Fairphone 4</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">88</field>
+        <field name="list_price">289</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/fairphone-4.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_ipad_10_2" model="product.template">
+        <field name="name">iPad 10.2-inch</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_tablets"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_tablets')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">89</field>
+        <field name="list_price">219</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/ipad-9th-generation.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_galaxy_tab_s8_ultra" model="product.template">
+        <field name="name">Samsung Galaxy Tab S8 Ultra</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_tablets"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_tablets')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">97</field>
+        <field name="list_price">599</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/galaxy-tab-s8-ultra.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_usb_c_charger_20w" model="product.template">
+        <field name="name">Baseus 20 W USB-C charger</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_accessories"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_accessories')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="list_price">12</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/usb-c-charger-20w.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_airpods_pro_2" model="product.template">
+        <field name="name">AirPods Pro (2nd generation)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_accessories"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_accessories')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="list_price">129</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/devices/airpods-pro.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Archive Odoo's demo products, so that the shop shows only our devices.
+         forcecreate="0" skips the ones someone already deleted. The delivery
+         methods go first because they use two of the products. -->
+    <record id="delivery.delivery_carrier" model="delivery.carrier" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="delivery.delivery_local_delivery" model="delivery.carrier" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="product.expense_product_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.expense_hotel_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_1_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_2_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_delivery_01_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_delivery_02_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_order_01_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_3_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_4_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_5_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_6_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_7_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_8_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_9_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_10_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_11_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_12_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_13_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_16_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_20_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_22_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_24_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_template_acoustic_bloc_screens" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_27_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.consu_delivery_03_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.consu_delivery_02_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.consu_delivery_01_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_local_delivery_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_product_furniture_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.product_template_dining_table" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.desk_organizer_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.desk_pad_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.monitor_stand_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="product.office_combo_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sale.advance_product_0_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sale.product_product_1_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="delivery.product_product_delivery_poste_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="website_sale.product_product_1_product_template" model="product.template" forcecreate="0">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>
